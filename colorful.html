@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colorful Text Display</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #54a0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .input-section {
+            margin-bottom: 30px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            border: 3px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 16px;
+            resize: vertical;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-rainbow {
+            background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            color: white;
+        }
+
+        .btn-neon {
+            background: linear-gradient(90deg, #00f5a0, #00d9f5);
+            color: #1a1a2e;
+        }
+
+        .btn-sunset {
+            background: linear-gradient(90deg, #fa709a, #fee140);
+            color: white;
+        }
+
+        .btn-clear {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .display-section {
+            margin-top: 30px;
+            padding: 30px;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #f5f5f5, #ffffff);
+            min-height: 100px;
+            border: 2px dashed #ccc;
+            transition: all 0.3s ease;
+        }
+
+        .display-section.active {
+            border: none;
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+        }
+
+        #displayText {
+            font-size: 24px;
+            line-height: 1.8;
+            word-wrap: break-word;
+        }
+
+        .rainbow-text span {
+            animation: rainbow 2s linear infinite;
+        }
+
+        .neon-text span {
+            text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
+        }
+
+        .sunset-text span {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        @keyframes rainbow {
+            0% { color: #ff6b6b; }
+            20% { color: #feca57; }
+            40% { color: #48dbfb; }
+            60% { color: #ff9ff3; }
+            80% { color: #54a0ff; }
+            100% { color: #ff6b6b; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .placeholder {
+            color: #aaa;
+            font-style: italic;
+            font-size: 18px;
+        }
+
+        .char-count {
+            text-align: right;
+            color: #888;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ Colorful Text Display ✨</h1>
+        
+        <div class="input-section">
+            <textarea id="inputText" placeholder="Enter your word or paragraph here..."></textarea>
+            <div class="char-count"><span id="charCount">0</span> characters</div>
+            
+            <div class="btn-container">
+                <button class="btn-rainbow" onclick="showColorfulText('rainbow')">🌈 Rainbow</button>
+                <button class="btn-neon" onclick="showColorfulText('neon')">💡 Neon</button>
+                <button class="btn-sunset" onclick="showColorfulText('sunset')">🌅 Sunset</button>
+                <button class="btn-clear" onclick="clearDisplay()">🗑️ Clear</button>
+            </div>
+        </div>
+
+        <div class="display-section" id="displaySection">
+            <div id="displayText" class="placeholder">Your colorful text will appear here!</div>
+        </div>
+    </div>
+
+    <script>
+        const inputText = document.getElementById('inputText');
+        const displayTextEl = document.getElementById('displayText');
+        const displaySection = document.getElementById('displaySection');
+        const charCount = document.getElementById('charCount');
+
+        // Color palettes
+        const colors = {
+            rainbow: ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff', '#5f27cd', '#00d2d3'],
+            neon: ['#00f5a0', '#00d9f5', '#f5af19', '#f12711', '#c471ed', '#12c2e9'],
+            sunset: ['#fa709a', '#fee140', '#ff6a00', '#ee0979', '#ff8c00', '#ff5e62']
+        };
+
+        // Update character count
+        inputText.addEventListener('input', function() {
+            charCount.textContent = this.value.length;
+        });
+
+        function showColorfulText(style) {
+            const text = inputText.value.trim();
+            
+            if (!text) {
+                alert('Please enter some text first!');
+                return;
+            }
+
+            displaySection.classList.add('active');
+            const colorPalette = colors[style];
+            let html = '';
+
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                if (char === ' ') {
+                    html += ' ';
+                } else if (char === '\n') {
+                    html += '<br>';
+                } else {
+                    const color = colorPalette[i % colorPalette.length];
+                    const delay = (i * 0.05) % 2;
+                    html += `<span style="color: ${color}; animation-delay: ${delay}s;">${char}</span>`;
+                }
+            }
+
+            displayTextEl.className = `${style}-text`;
+            displayTextEl.innerHTML = html;
+        }
+
+        function clearDisplay() {
+            inputText.value = '';
+            charCount.textContent = '0';
+            displaySection.classList.remove('active');
+            displayTextEl.className = 'placeholder';
+            displayTextEl.innerHTML = 'Your colorful text will appear here!';
+        }
+
+        // Allow Enter key to trigger rainbow display
+        inputText.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && e.ctrlKey) {
+                showColorfulText('rainbow');
+            }
+        });
+    </script>
+</body>
+</html>
